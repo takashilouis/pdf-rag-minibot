@@ -238,3 +238,28 @@ Contributions are welcome! Some areas for improvement:
 ---
 
 Built with ❤️ using Python, Ollama, FAISS, and PyPDF.
+
+## Streamlit Web App
+
+A Streamlit UI is included to upload PDFs per session, index them on-the-fly, and chat with a ChatGPT-like interface that maintains conversation history.
+
+### Run
+
+```bash
+source venv/bin/activate
+streamlit run app.py
+```
+
+### Features
+- PDF file uploader (multiple files per session)
+- On-the-fly indexing with `nomic-embed-text` embeddings and FAISS
+- Chat interface with conversation history and streaming LLM responses
+- Source citations shown under an expandable "Sources" panel
+
+### Notes
+- Ensure Ollama is running and the required models are available:
+  ```bash
+  ollama pull llama3.1:8b
+  ollama pull nomic-embed-text
+  ```
+- Uploaded files are processed in-memory for the session and are not saved to disk.
